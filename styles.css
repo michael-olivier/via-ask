@@ -115,7 +115,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .chip-person { padding-left: 3px; }
 .event-face { overflow: hidden; padding: 0; }
 .presence-label { margin-left: var(--space-3); font-size: var(--text-sm); color: var(--color-text-muted); }
-main { padding: var(--space-6); max-width: 1120px; width: 100%; }
+main { padding: var(--space-6); max-width: 1440px; width: 100%; }
 main:focus { outline: none; box-shadow: none; }
 
 /* ===== Components ===== */
@@ -146,6 +146,8 @@ main:focus { outline: none; box-shadow: none; }
 
 .callout { display: flex; gap: var(--space-3); padding: var(--space-3) var(--space-4); border-radius: var(--radius-sm); font-size: var(--text-sm); }
 .callout-icon { font-weight: var(--font-weight-medium); }
+.callout { align-items: baseline; }
+.callout .btn-ghost { padding-top: 0; padding-bottom: 0; vertical-align: baseline; }
 .callout-info { background: var(--color-accent-soft); color: var(--color-accent-text); }
 .callout-warn { background: var(--color-warn-soft); color: var(--color-warn); }
 .callout-agent { background: var(--color-agent-soft); color: var(--color-agent-text); }
