@@ -17,6 +17,10 @@
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const sensLabel = (s) => `<span class="label sens-${s.toLowerCase()}">${s}</span>`;
   const now = () => new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+  const personByName = (n) => [D.currentUser, ...D.people].find((p) => p.name === n);
+  const face = (p, cls = "") => p && p.photo
+    ? `<span class="avatar ${cls}"><img src="${p.photo}" alt=""></span>`
+    : `<span class="avatar ${cls}">${p ? p.initials : "?"}</span>`;
   const recId = () => "rec-" + Math.random().toString(16).slice(2, 8);
 
   function log(type, actor, action, detail) {
@@ -70,8 +74,8 @@
       <div class="card card-pad">
         <div class="section-label">Who's here</div>
         <div style="display:flex; flex-wrap:wrap; gap: var(--space-2)">
-          <span class="chip">AC · Avery Chen (you), Energy Analyst</span>
-          ${D.people.slice(0, 2).map((p) => `<span class="chip">${p.initials} · ${esc(p.name)}, ${esc(p.role)}</span>`).join("")}
+          <span class="chip chip-person">${face(D.currentUser, "avatar-sm")}Avery Chen (you), Energy Analyst</span>
+          ${D.people.slice(0, 2).map((p) => `<span class="chip chip-person">${face(p, "avatar-sm")}${esc(p.name)}, ${esc(p.role)}</span>`).join("")}
           <span class="chip chip-agent">✦ Analyst agent · acts only with approval</span>
         </div>
       </div>`;
@@ -313,7 +317,7 @@
           <p class="muted">Asked by Avery Chen · Run by Analyst agent · Today, ${now()}</p>
         </div>
         <div style="display:flex; gap: var(--space-3); align-items:center">
-          <span class="viewing"><span class="avatar avatar-2" aria-hidden="true">DR</span>Dana is viewing</span>
+          <span class="viewing">${face(D.people[0])}Dana is viewing</span>
           <button class="btn btn-primary" id="share">Share</button>
         </div>
       </div>
@@ -379,7 +383,7 @@
             ${recips.map((p) => `
               <label class="recipient">
                 <input type="checkbox" name="to" value="${p.id}" checked>
-                <span class="avatar ${p.id === "dana" ? "avatar-2" : "avatar-3"}" aria-hidden="true">${p.initials}</span>
+                ${face(p)}
                 <span><strong>${esc(p.name)}</strong> <span class="muted">· ${esc(p.role)}</span>
                   <div class="recipient-note" data-note="${p.id}" data-missing="${p.missing.map((id) => ds(id).name).join(", ")}"></div></span>
               </label>`).join("")}
@@ -449,7 +453,9 @@
     const match = (e) => state.filter === "all" || e.type === state.filter;
     const items = state.activity.filter(match).map((e) => `
       <li class="event event-${e.type}${e.fresh ? " new" : ""}">
-        <span class="event-icon" aria-hidden="true">${icon[e.type]}</span>
+        ${(e.type === "person" || e.type === "share" || e.type === "verify") && personByName(e.actor)
+          ? `<span class="event-icon event-face" aria-hidden="true"><img src="${personByName(e.actor).photo}" alt=""></span>`
+          : `<span class="event-icon" aria-hidden="true">${icon[e.type]}</span>`}
         <div><div class="event-action">${esc(e.action)}</div><div class="event-detail">${esc(e.actor)} · ${esc(e.detail)}</div></div>
         <div class="event-meta"><div>${esc(e.time)}</div><div class="mono">${e.id}</div><div class="verified">✓ Verified</div></div>
       </li>`).join("");
