@@ -283,10 +283,10 @@
       const pct = Math.round((r.kwh / r.baseline - 1) * 100);
       const flag = pct > 15;
       return `
-        <text x="0" y="${y + 18}" font-size="13" fill="#17202b">${esc(r.building)}</text>
-        <rect x="${labelW}" y="${y + 4}" width="${a}" height="14" rx="3" fill="${flag ? "#1f6f6b" : "#7fb3ae"}"></rect>
-        <rect x="${labelW}" y="${y + 21}" width="${b}" height="8" rx="2" fill="#c3cad3"></rect>
-        <text x="${labelW + a + 6}" y="${y + 16}" font-size="12" fill="${flag ? "#15524f" : "#5a6574"}" font-weight="${flag ? 700 : 400}">${pct > 0 ? "+" : ""}${pct}%</text>`;
+        <text x="0" y="${y + 18}" font-size="13" fill="#e8ecf1">${esc(r.building)}</text>
+        <rect x="${labelW}" y="${y + 4}" width="${a}" height="14" rx="3" fill="${flag ? "#00d5fe" : "rgba(0,213,254,0.45)"}"></rect>
+        <rect x="${labelW}" y="${y + 21}" width="${b}" height="8" rx="2" fill="#4a5260"></rect>
+        <text x="${labelW + a + 6}" y="${y + 16}" font-size="12" fill="${flag ? "#00d5fe" : "#9aa4b2"}" font-weight="${flag ? 700 : 400}">${pct > 0 ? "+" : ""}${pct}%</text>`;
     }).join("");
     const desc = rows.map((r) => `${r.building}: ${r.kwh} MWh vs baseline ${r.baseline}`).join("; ");
     return `<svg class="chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="Bar chart. ${esc(desc)}">${bars}</svg>`;
@@ -322,7 +322,7 @@
         <div class="card card-pad">
           <div class="section-label">Energy use, MWh</div>
           ${chartSvg(R.rows)}
-          <div class="legend"><span><span class="swatch" style="background:#1f6f6b"></span>March 2026, more than 15% over</span><span><span class="swatch" style="background:#7fb3ae"></span>March 2026</span><span><span class="swatch" style="background:#c3cad3"></span>Weather-adjusted baseline</span></div>
+          <div class="legend"><span><span class="swatch" style="background:var(--chart-flag)"></span>March 2026, more than 15% over</span><span><span class="swatch" style="background:var(--chart-bar)"></span>March 2026</span><span><span class="swatch" style="background:var(--chart-baseline)"></span>Weather-adjusted baseline</span></div>
         </div>
 
         <div class="stack">
