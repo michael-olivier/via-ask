@@ -47,6 +47,21 @@ Shared state: everyone sees the same datasets. Access is shown per person.
 
 Nothing runs until a person approves. Excluded data is shown, not hidden.
 
+### Step-up approval (Controlled data or sharing rows)
+
+```
+┌ Confirm it's you ──────────────────────────────────────────┐
+│ APPROVAL REQUEST                                           │
+│ Let the Analyst agent run this plan                        │
+│  • Read Building energy meters (Controlled), Local weather │
+│  • Run 1 query here. The model never sees the rows.        │
+│ 📱 Avery's phone · verified, passwordless                  │
+│ ◌ Waiting for approval · expires in 14:59                  │
+│                          [Cancel]  [Approve on device]      │
+└────────────────────────────────────────────────────────────┘
+→ logged: "Approved with step-up verification · signature 0x…"
+```
+
 ## 3. Result
 
 ```

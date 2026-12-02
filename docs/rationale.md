@@ -16,6 +16,8 @@ Analysts need answers from sensitive data, fast. Security teams need to know the
 
 5. **Sharing respects the data, not just the document.** Sharing separates the chart and summary from the underlying rows, then checks each recipient's access and explains the outcome in plain language before anyone clicks Share.
 
+6. **Step up for sensitive actions.** When the agent will read Controlled data, or someone shares underlying rows, a click isn't enough. The person gets a human-readable approval request on their verified, passwordless device, saying exactly what will happen. The request expires in 15 minutes, and the signed approval goes into the chain of custody. This follows the step-up pattern in VIA's public ZTF tutorials, applied to agent actions.
+
 ## Multi-user shared state
 
 The workspace is shared: datasets, results, and activity are the same for everyone, while access is evaluated per person. Presence ("Dana is viewing") and the agent's status make it clear who and what is acting on shared work right now.

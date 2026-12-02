@@ -11,8 +11,8 @@ Open `index.html` in a browser. No build step or dependencies.
 Suggested walkthrough:
 1. **Workspace:** datasets with sensitivity labels and per-person access.
 2. **Ask:** click *Plan it* to see the agent's plan, what the model sees and never sees, the excluded dataset, and the SQL.
-3. **Approve and run:** watch the agent's progress, then land on the result.
-4. **Result:** chart, summary, confidence, sources, and "How this was made." Click *Share* and switch between sharing options to see per-person access checks.
+3. **Approve and run:** because the plan reads Controlled data, a step-up approval asks you to confirm on your verified device (15-minute window). Then watch the agent's progress and land on the result.
+4. **Result:** chart, summary, confidence, sources, and "How this was made." Click *Share* and switch between sharing options to see per-person access checks. Sharing query results also requires step-up approval.
 5. **Chain of custody:** every step you just took, logged with record IDs. Filter or export to CSV.
 
 ## Files

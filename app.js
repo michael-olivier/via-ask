@@ -89,7 +89,7 @@
       <div class="page-head">
         <div>
           <h1>Ask a question</h1>
-          <p class="muted">Ask in plain language. The agent proposes a plan first, and nothing runs until you approve it.</p>
+          <p class="muted">Ask in plain language. The agent proposes a plan first, and nothing runs until you approve it. Plans that touch Controlled data need a fresh approval on your verified device.</p>
         </div>
       </div>
 
@@ -173,7 +173,7 @@
 
         <div class="actions" id="plan-actions">
           <button class="btn" id="edit-plan" type="button">Edit question</button>
-          <button class="btn btn-primary" id="approve" type="button">Approve and run</button>
+          <button class="btn btn-primary" id="approve" type="button">🔒 Approve and run</button>
         </div>
       </div>`;
   }
@@ -182,11 +182,23 @@
     const approve = document.getElementById("approve");
     if (!approve) return;
     document.getElementById("edit-plan").addEventListener("click", () => document.getElementById("q").focus());
-    approve.addEventListener("click", runPlan);
+    approve.addEventListener("click", () => {
+      const sensitive = D.plan.uses.map(ds).filter((d) => d.sensitivity === "Controlled" || d.sensitivity === "Restricted");
+      if (!sensitive.length) return runPlan();
+      stepUp({
+        heading: "Let the Analyst agent run this plan",
+        lines: [
+          `Read ${D.plan.uses.map((id) => `${ds(id).name} (${ds(id).sensitivity})`).join(" and ")}`,
+          `Answer: "${state.question}"`,
+          "Run 1 query inside this workspace. The AI model never sees the rows.",
+        ],
+        returnFocus: approve,
+        onApproved: runPlan,
+      });
+    });
   }
 
   function runPlan() {
-    log("person", "Avery Chen", "Approved the plan", "4 steps, 2 datasets");
     document.getElementById("plan-actions").remove();
     const area = document.getElementById("run-area");
     const steps = ["Querying Building energy meters", "Comparing to prior Marches", "Adjusting for weather", "Checking data quality"];
@@ -204,6 +216,61 @@
       }
     };
     tick();
+  }
+
+  // ---------- Step-up approval ----------
+  // Sensitive actions (agent reading Controlled data, sharing rows) need a fresh,
+  // human-readable approval on the person's verified device, valid for 15 minutes.
+  function stepUp({ heading, lines, returnFocus, onApproved }) {
+    const sig = () => "0x" + Math.random().toString(16).slice(2, 6) + "…" + Math.random().toString(16).slice(2, 6);
+    let timer = null;
+    modal.innerHTML = `
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="su-title">
+        <div class="modal-head"><h2 id="su-title">Confirm it's you</h2><button class="btn btn-ghost" data-su="cancel" aria-label="Close">✕</button></div>
+        <div class="modal-body">
+          <p class="muted" style="font-size:var(--text-sm)">This action touches sensitive data, so it needs a fresh approval on your verified device.</p>
+          <div class="request-card">
+            <div class="section-label">Approval request</div>
+            <div class="request-title">${esc(heading)}</div>
+            <ul class="request-lines">${lines.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>
+          </div>
+          <div id="su-status" aria-live="polite">
+            <div class="device-row"><span class="device-icon" aria-hidden="true">📱</span><span><strong>Avery's phone</strong><br><span class="muted" style="font-size:var(--text-sm)">Verified device · passwordless</span></span></div>
+          </div>
+        </div>
+        <div class="modal-foot" id="su-foot"><button class="btn" data-su="cancel">Cancel</button><button class="btn btn-primary" data-su="send">Send approval request</button></div>
+      </div>`;
+    modal.hidden = false;
+    const close = (approved) => {
+      clearInterval(timer);
+      modal.hidden = true; modal.innerHTML = "";
+      if (!approved) { log("verify", "Avery Chen", "Cancelled an approval request", heading); toast("Approval cancelled. Nothing ran."); if (returnFocus) returnFocus.focus(); }
+    };
+    modal.querySelectorAll('[data-su="cancel"]').forEach((b) => b.addEventListener("click", () => close(false)));
+    modal.querySelector('[data-su="send"]').addEventListener("click", () => {
+      let left = 15 * 60;
+      const fmt = (n) => `${Math.floor(n / 60)}:${String(n % 60).padStart(2, "0")}`;
+      document.getElementById("su-status").innerHTML = `
+        <div class="device-row waiting"><span class="spinner" aria-hidden="true"></span>
+          <span><strong>Waiting for approval on Avery's phone</strong><br><span class="muted" style="font-size:var(--text-sm)">Request expires in <span id="su-left">${fmt(left)}</span></span></span></div>`;
+      document.getElementById("su-foot").innerHTML = `<button class="btn" data-su="cancel">Cancel request</button><button class="btn btn-primary" data-su="approve">Simulate approval on device</button>`;
+      timer = setInterval(() => {
+        left -= 1;
+        const el = document.getElementById("su-left");
+        if (!el) { clearInterval(timer); return; }
+        el.textContent = fmt(Math.max(left, 0));
+        if (left <= 0) { close(false); }
+      }, 1000);
+      modal.querySelector('[data-su="cancel"]').addEventListener("click", () => close(false));
+      modal.querySelector('[data-su="approve"]').addEventListener("click", () => {
+        const s = sig();
+        close(true);
+        log("verify", "Avery Chen", "Approved with step-up verification", `${heading}. Signed on verified device, signature ${s}.`);
+        onApproved();
+      });
+      modal.querySelector('[data-su="approve"]').focus();
+    });
+    modal.querySelector('[data-su="send"]').focus();
   }
 
   function chartSvg(rows) {
@@ -347,19 +414,38 @@
       const scope = modal.querySelector('input[name="scope"]:checked').value;
       const to = [...modal.querySelectorAll('input[name="to"]:checked')].map((c) => D.people.find((p) => p.id === c.value));
       const exp = modal.querySelector("#expires").value.toLowerCase();
-      to.forEach((p) => {
-        const rows = scope === "data" && D.plan.uses.every((u) => p.access.includes(u));
-        log("share", "Avery Chen", `Shared with ${p.name}`, `${rows ? "Chart, summary, and query results" : "Chart and summary only"}. Access ends ${exp}.`);
-      });
+      const finish = () => doShare(scope, to, exp);
+      if (scope === "data" && to.length) {
+        modal.hidden = true;
+        stepUp({
+          heading: "Share query results from Controlled data",
+          lines: [
+            `Share with ${to.map((p) => p.name).join(" and ")}`,
+            "Includes rows from Building energy meters (Controlled)",
+            `People without access see the chart and summary only. Access ends ${exp}.`,
+          ],
+          returnFocus: document.getElementById("share"),
+          onApproved: finish,
+        });
+        return;
+      }
       close();
-      toast(to.length ? `Shared with ${to.map((p) => p.name.split(" ")[0]).join(" and ")}. Logged to chain of custody.` : "No one selected.");
+      finish();
     });
     modal.querySelector('input[name="scope"]').focus();
   }
 
+  function doShare(scope, to, exp) {
+      to.forEach((p) => {
+        const rows = scope === "data" && D.plan.uses.every((u) => p.access.includes(u));
+        log("share", "Avery Chen", `Shared with ${p.name}`, `${rows ? "Chart, summary, and query results" : "Chart and summary only"}. Access ends ${exp}.`);
+      });
+      toast(to.length ? `Shared with ${to.map((p) => p.name.split(" ")[0]).join(" and ")}. Logged to chain of custody.` : "No one selected.");
+  }
+
   function activity() {
     title.textContent = "Chain of custody";
-    const icon = { person: "👤", agent: "✦", system: "⚙", share: "↗" };
+    const icon = { person: "👤", agent: "✦", system: "⚙", share: "↗", verify: "🔒" };
     const match = (e) => state.filter === "all" || e.type === state.filter;
     const items = state.activity.filter(match).map((e) => `
       <li class="event event-${e.type}${e.fresh ? " new" : ""}">
@@ -379,7 +465,7 @@
         <button class="btn" id="export">Export for review (CSV)</button>
       </div>
       <div class="filters" role="group" aria-label="Filter events" style="margin-bottom: var(--space-4)">
-        ${f("all", "All")}${f("person", "People")}${f("agent", "Agent")}${f("share", "Sharing")}${f("system", "System")}
+        ${f("all", "All")}${f("person", "People")}${f("agent", "Agent")}${f("share", "Sharing")}${f("verify", "Verification")}${f("system", "System")}
       </div>
       <div class="card"><ul class="timeline">${items || `<li class="event"><span></span><div class="muted">No events match this filter.</div></li>`}</ul></div>`;
 
