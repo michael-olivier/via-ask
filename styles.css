@@ -75,7 +75,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .sidebar { background: var(--color-chrome); border-right: 1px solid var(--color-border); color: #d7dde5; padding: var(--space-5) var(--space-4); display: flex; flex-direction: column; gap: var(--space-5); }
 .brand { display: flex; gap: var(--space-3); align-items: center; }
 .brand-mark { width: 34px; height: 34px; border-radius: var(--radius-sm); background: #000; border: 1px solid var(--color-border-strong); display: grid; place-items: center; }
-.brand-mark svg { width: 22px; height: 22px; }
+.brand-mark img { width: 24px; height: 24px; object-fit: contain; }
 .brand-name { color: #fff; font-weight: 650; }
 .brand-sub { font-size: var(--text-xs); color: #9aa6b4; }
 .nav { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
