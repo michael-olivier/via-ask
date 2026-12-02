@@ -290,10 +290,10 @@
         <text x="0" y="${y + 18}" font-size="13" fill="#e8ecf1">${esc(r.building)}</text>
         <rect x="${labelW}" y="${y + 4}" width="${a}" height="14" rx="3" fill="${flag ? "#00d5fe" : "rgba(0,213,254,0.45)"}"></rect>
         <rect x="${labelW}" y="${y + 21}" width="${b}" height="8" rx="2" fill="#4a5260"></rect>
-        <text x="${labelW + a + 6}" y="${y + 16}" font-size="12" fill="${flag ? "#00d5fe" : "#9aa4b2"}" font-weight="${flag ? 700 : 400}">${pct > 0 ? "+" : ""}${pct}%</text>`;
+        <text x="${labelW + a + 6}" y="${y + 16}" font-size="12" fill="${flag ? "#00d5fe" : "#9aa4b2"}" font-weight="${flag ? 500 : 400}">${pct > 0 ? "+" : ""}${pct}%</text>`;
     }).join("");
     const desc = rows.map((r) => `${r.building}: ${r.kwh} MWh vs baseline ${r.baseline}`).join("; ");
-    return `<svg class="chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="Bar chart. ${esc(desc)}">${bars}</svg>`;
+    return `<svg class="chart" font-family="Rubik, Helvetica, Arial, sans-serif" viewBox="0 0 ${w} ${h}" role="img" aria-label="Bar chart. ${esc(desc)}">${bars}</svg>`;
   }
 
   function result() {
