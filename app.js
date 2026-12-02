@@ -51,7 +51,7 @@
           <h1>Northfield Facility workspace</h1>
           <p class="muted">Shared datasets for energy and utility analysis. Everyone here sees the same list. What you can query depends on your access.</p>
         </div>
-        <a class="btn btn-primary" href="#ask">✦ Ask a question</a>
+        <a class="btn btn-primary" href="#ask">Ask a question</a>
       </div>
 
       <div class="callout callout-info" style="margin-bottom: var(--space-4)">
@@ -299,7 +299,7 @@
         <div class="card card-pad" style="text-align:center; padding: 48px">
           <h1>No results yet</h1>
           <p class="muted" style="margin: 8px 0 16px">Ask a question and approve the plan to see results here.</p>
-          <a class="btn btn-primary" href="#ask">✦ Ask a question</a>
+          <a class="btn btn-primary" href="#ask">Ask a question</a>
           <p style="margin-top: 16px"><button class="btn btn-ghost" id="skip">Skip ahead to the example result</button></p>
         </div>`;
       document.getElementById("skip").addEventListener("click", () => { state.planned = true; state.ran = true; result(); });
