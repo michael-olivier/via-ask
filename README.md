@@ -24,4 +24,5 @@ Suggested walkthrough:
 ## Credits
 
 - Navigation icons: [Lucide](https://lucide.dev) (ISC License)
+- Typeface: [Rubik](https://fonts.google.com/specimen/Rubik), self-hosted under the SIL Open Font License
 - Avatar images: AI-generated faces from [UI Faces](https://uifaces.co)

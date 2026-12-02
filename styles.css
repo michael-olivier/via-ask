@@ -1,3 +1,8 @@
+/* ===== Fonts: Rubik, self-hosted (SIL Open Font License, see assets/fonts/OFL.txt) ===== */
+@font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-Regular.woff") format("woff"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-Medium.woff") format("woff"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik-SemiBold.woff") format("woff"); font-weight: 600; font-style: normal; font-display: swap; }
+
 /* ===== Design tokens ===== */
 :root {
   color-scheme: dark;
@@ -252,10 +257,14 @@ select { border: 1px solid var(--color-border-strong); border-radius: var(--radi
 
 /* ===== Responsive ===== */
 @media (max-width: 860px) {
-  .app { grid-template-columns: 1fr; }
+  .app { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
   .sidebar { flex-direction: row; align-items: center; padding: var(--space-3); gap: var(--space-3); overflow-x: auto; }
   .brand-sub, .sidebar-foot, .nav-icon { display: none; }
   .nav { grid-auto-flow: column; }
+  .nav a { white-space: nowrap; }
+  .sidebar nav { overflow-x: auto; }
+  .ask-box { flex-direction: column; }
+  .ask-box .btn { align-self: flex-end !important; }
   .plan-grid, .result-grid, .sees { grid-template-columns: 1fr; }
   main { padding: var(--space-4); }
   .topbar { padding: var(--space-3) var(--space-4); }
