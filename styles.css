@@ -84,7 +84,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .nav a { display: flex; gap: var(--space-3); align-items: center; padding: 9px 10px; border-radius: var(--radius-sm); color: #c9d1db; text-decoration: none; font-size: var(--text-sm); }
 .nav a:hover { background: rgba(255,255,255,0.06); color: #fff; }
 .nav a[aria-current="page"] { background: rgba(0,213,254,0.1); color: #fff; font-weight: 600; }
-.nav-icon { width: 18px; text-align: center; opacity: 0.85; }
+.nav-icon { width: 18px; height: 18px; flex: none; opacity: 0.85; }
+.nav a[aria-current="page"] .nav-icon { opacity: 1; color: var(--color-accent); }
 .sidebar-foot { margin-top: auto; }
 .concept-note { font-size: var(--text-xs); color: #9aa6b4; border: 1px solid var(--color-border); border-radius: var(--radius-sm); padding: var(--space-2) var(--space-3); }
 

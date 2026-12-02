@@ -20,3 +20,8 @@ Suggested walkthrough:
 - `index.html`, `styles.css` (design tokens at the top), `app.js`, `data.js`
 - `docs/flows.md`: low-fidelity flows
 - `docs/rationale.md`: design principles and what I'd validate next
+
+## Credits
+
+- Navigation icons: [Lucide](https://lucide.dev) (ISC License)
+- Avatar images: AI-generated faces from [UI Faces](https://uifaces.co)
