@@ -115,7 +115,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .chip-person { padding-left: 3px; }
 .event-face { overflow: hidden; padding: 0; }
 .presence-label { margin-left: var(--space-3); font-size: var(--text-sm); color: var(--color-text-muted); }
-main { padding: var(--space-6); max-width: 1440px; width: 100%; }
+main { padding: var(--space-6); max-width: 1200px; width: 100%; }
 main:focus { outline: none; box-shadow: none; }
 
 /* ===== Components ===== */
