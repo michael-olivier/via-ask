@@ -500,6 +500,10 @@
     toast(`Access request sent to ${d.owner}.`);
   });
 
+  window.askOnSignedIn = (user, method) => {
+    log("verify", user.name, "Signed in", `${method}. No password used.`);
+  };
+
   const routes = { workspace, ask, result, activity };
   function render() {
     const route = (location.hash || "#workspace").slice(1);

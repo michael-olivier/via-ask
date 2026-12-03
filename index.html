@@ -9,8 +9,32 @@
   <link rel="preload" href="assets/fonts/Rubik-Regular.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="signed-out">
   <a class="skip-link" href="#main">Skip to content</a>
+
+  <section class="login-screen" aria-labelledby="login-title">
+    <div class="login-card">
+      <img class="login-logo" src="assets/logo.png" alt="">
+      <h1 id="login-title">Sign in to Ask</h1>
+      <p class="muted">Northfield Facility workspace</p>
+
+      <button class="btn btn-primary login-wide" id="login-btn" type="button">
+        <svg class="btn-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></svg>
+        Sign in with VIA Passwordless
+      </button>
+      <div id="login-status" class="login-status" aria-live="polite"></div>
+      <p id="login-error" class="login-error" role="alert" hidden></p>
+
+      <ol class="login-steps" id="login-steps">
+        <li>Continue to VIA's secure sign-in</li>
+        <li>Approve with your VIA credential on your device</li>
+        <li>Come back here, signed in. No password to remember.</li>
+      </ol>
+
+      <p class="login-mode" id="login-mode"></p>
+    </div>
+    <p class="login-foot">Concept prototype. All data is fictional.</p>
+  </section>
 
   <div class="app">
     <aside class="sidebar" aria-label="Primary">
@@ -30,6 +54,11 @@
         </ul>
       </nav>
       <div class="sidebar-foot">
+        <div class="session">
+          <div class="session-who" id="signed-in-as">Signed in</div>
+          <div class="session-how">via VIA passwordless</div>
+          <button class="btn btn-ghost session-out" id="signout-btn" type="button">Sign out</button>
+        </div>
         <div class="concept-note">Concept prototype. All data is fictional.</div>
       </div>
     </aside>
@@ -55,5 +84,6 @@
 
   <script src="data.js"></script>
   <script src="app.js"></script>
+  <script type="module" src="auth.js"></script>
 </body>
 </html>
