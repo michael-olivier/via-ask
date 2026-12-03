@@ -54,6 +54,47 @@ function setError(msg) {
   els.error.textContent = msg || "";
 }
 
+// ---------- Second factor (simulated): confirm on VIA Wallet with number matching ----------
+function secondFactor(user, method) {
+  show(false);
+  setError("");
+  els.btn.hidden = true;
+  els.steps.hidden = true;
+  const code = String(10 + Math.floor(Math.random() * 90));
+  const decoys = [code, String(10 + Math.floor(Math.random() * 90)), String(10 + Math.floor(Math.random() * 90))].sort(() => Math.random() - 0.5);
+  els.status.innerHTML = `
+    <div class="factor-step">Step 2 of 2 · Two-factor verification</div>
+    <div class="factor-card">
+      <div class="factor-title">Confirm it's you on your VIA Wallet</div>
+      <p class="muted">We sent a sign-in request to <strong>${user.name.split(" ")[0]}'s phone</strong>. Tap the number below in the VIA Wallet app.</p>
+      <div class="factor-code" aria-label="Number to tap: ${code}">${code}</div>
+      <div class="factor-phone" aria-hidden="true">
+        <div class="factor-phone-label">On your phone</div>
+        <div class="factor-choices">${decoys.map((n) => `<span class="${n === code ? "match" : ""}">${n}</span>`).join("")}</div>
+      </div>
+      <div class="device-row waiting"><span class="spinner" aria-hidden="true"></span><span>Waiting for your confirmation…</span></div>
+    </div>
+    <button class="btn btn-primary login-wide" id="mfa-approve" type="button">Simulate tapping ${code} on device</button>
+    <button class="btn btn-ghost" id="mfa-cancel" type="button">Cancel sign-in</button>`;
+  document.getElementById("mfa-approve").focus();
+  document.getElementById("mfa-approve").addEventListener("click", () => {
+    resetCard();
+    enterApp(user, `${method} + VIA Wallet confirmation (2FA)`, true);
+  });
+  document.getElementById("mfa-cancel").addEventListener("click", () => {
+    resetCard();
+    store.clear();
+    if (mode === "live" && keycloak) keycloak.logout({ redirectUri: location.origin + "/" });
+  });
+}
+
+function resetCard() {
+  els.status.innerHTML = "";
+  els.btn.hidden = false;
+  els.btn.disabled = false;
+  els.steps.hidden = false;
+}
+
 // ---------- Live mode (VIA ZTF via Keycloak) ----------
 async function initLive() {
   els.modeNote.innerHTML = `<span class="label sens-public">Live</span> Connected to VIA's ZTF demo sign-in.`;
@@ -76,8 +117,8 @@ async function initLive() {
     if (authenticated) {
       const t = keycloak.tokenParsed || {};
       const user = { name: t.name || t.preferred_username || "VIA user", username: t.preferred_username || "", email: t.email || "" };
-      const isNew = !store.get();
-      enterApp(user, "VIA passwordless (ZTF)", isNew);
+      if (store.get()) enterApp(user, "VIA passwordless (ZTF)", false);
+      else secondFactor(user, "VIA passwordless (ZTF)");
       // Keep the token fresh, as in VIA's tutorial
       setInterval(() => keycloak.updateToken(70).catch(() => keycloak.login()), 60000);
     } else {
@@ -118,19 +159,11 @@ function loginDemo() {
   setError("");
   els.btn.hidden = true;
   els.status.innerHTML = `
+    <div class="factor-step">Step 1 of 2 · Passwordless credential</div>
     <div class="device-row waiting"><span class="spinner" aria-hidden="true"></span>
-      <span><strong>Approve the sign-in on Michael's phone</strong><br><span class="muted">Waiting for your VIA credential…</span></span></div>
-    <button class="btn btn-primary login-wide" id="demo-approve" type="button">Simulate approval on device</button>
-    <button class="btn btn-ghost" id="demo-cancel" type="button">Cancel</button>`;
-  $("demo-approve").focus();
-  $("demo-approve").addEventListener("click", () => {
-    els.status.innerHTML = "";
-    els.btn.hidden = false;
-    enterApp({ name: "Michael Olivier", username: "michael.olivier", email: "" }, "VIA passwordless (ZTF), simulated", true);
-  });
-  $("demo-cancel").addEventListener("click", () => { els.status.innerHTML = ""; els.btn.hidden = false; els.btn.focus(); });
+      <span><strong>Checking your VIA passwordless credential</strong><br><span class="muted">No password needed</span></span></div>`;
+  setTimeout(() => secondFactor({ name: "Michael Olivier", username: "michael.olivier", email: "" }, "VIA passwordless (ZTF), simulated"), 1400);
 }
-
 // ---------- Wire up ----------
 els.btn.addEventListener("click", () => (mode === "live" ? loginLive() : loginDemo()));
 els.signout.addEventListener("click", () => {

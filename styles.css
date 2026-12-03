@@ -281,6 +281,20 @@ body.signed-in .login-screen { display: none; }
 .session-how { font-size: var(--text-xs); color: #9aa6b4; }
 .session-out { margin-top: var(--space-2); padding-left: 0; }
 
+/* two-factor */
+.login-steps[hidden] { display: none; }
+.factor-step { font-size: var(--text-xs); text-transform: uppercase; letter-spacing: var(--label-tracking); color: var(--color-accent); font-weight: var(--font-weight-medium); text-align: center; width: 100%; }
+.factor-card { width: 100%; display: grid; gap: var(--space-3); text-align: center; }
+.factor-title { color: var(--color-text); font-weight: var(--font-weight-medium); font-size: var(--text-md); }
+.factor-card .muted { font-size: var(--text-sm); }
+.factor-code { font-size: 44px; line-height: 1; font-weight: var(--font-weight-heading); color: var(--color-text); letter-spacing: 0.08em; padding: var(--space-3) 0; }
+.factor-phone { background: var(--color-surface-sunken); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-3); }
+.factor-phone-label { font-size: var(--text-xs); color: var(--color-text-muted); margin-bottom: var(--space-2); }
+.factor-choices { display: flex; justify-content: center; gap: var(--space-3); }
+.factor-choices span { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--color-border-strong); color: var(--color-text-muted); font-weight: var(--font-weight-medium); }
+.factor-choices span.match { border-color: var(--color-accent); color: var(--color-accent); background: var(--color-accent-soft); }
+.factor-card .device-row { justify-content: center; font-size: var(--text-sm); }
+
 /* ===== Responsive ===== */
 @media (max-width: 860px) {
   .app { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }

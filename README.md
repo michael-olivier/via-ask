@@ -22,6 +22,8 @@ The prototype opens on a sign-in screen that uses VIA's passwordless login (ZTF)
 - **Live mode (localhost):** VIA's demo client (`localhost-app`) only accepts localhost redirects, so the real flow runs when the prototype is served from `http://localhost/`. From this folder, run `python3 -m http.server 80` and open http://localhost/. Port 80 matches the tutorial's setup. If it's taken, stop whatever is using it first.
 - **Demo mode (everywhere else, including GitHub Pages):** the same screens, with the device approval simulated.
 
+After the passwordless step, a second factor asks you to confirm in the VIA Wallet app by tapping a matching number. This step is simulated in both modes for now.
+
 Either way, the sign-in is recorded in the chain of custody.
 
 ## Files
