@@ -55,7 +55,7 @@ Nothing runs until a person approves. Excluded data is shown, not hidden.
 │ Let the Analyst agent run this plan                        │
 │  • Read Building energy meters (Controlled), Local weather │
 │  • Run 1 query here. The model never sees the rows.        │
-│ 📱 Avery's phone · verified, passwordless                  │
+│ 📱 Michael's phone · verified, passwordless                 │
 │ ◌ Waiting for approval · expires in 14:59                  │
 │                          [Cancel]  [Approve on device]      │
 └────────────────────────────────────────────────────────────┘

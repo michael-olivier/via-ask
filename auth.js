@@ -119,14 +119,14 @@ function loginDemo() {
   els.btn.hidden = true;
   els.status.innerHTML = `
     <div class="device-row waiting"><span class="spinner" aria-hidden="true"></span>
-      <span><strong>Approve the sign-in on Avery's phone</strong><br><span class="muted">Waiting for your VIA credential…</span></span></div>
+      <span><strong>Approve the sign-in on Michael's phone</strong><br><span class="muted">Waiting for your VIA credential…</span></span></div>
     <button class="btn btn-primary login-wide" id="demo-approve" type="button">Simulate approval on device</button>
     <button class="btn btn-ghost" id="demo-cancel" type="button">Cancel</button>`;
   $("demo-approve").focus();
   $("demo-approve").addEventListener("click", () => {
     els.status.innerHTML = "";
     els.btn.hidden = false;
-    enterApp({ name: "Avery Chen", username: "avery.chen", email: "" }, "VIA passwordless (ZTF), simulated", true);
+    enterApp({ name: "Michael Olivier", username: "michael.olivier", email: "" }, "VIA passwordless (ZTF), simulated", true);
   });
   $("demo-cancel").addEventListener("click", () => { els.status.innerHTML = ""; els.btn.hidden = false; els.btn.focus(); });
 }

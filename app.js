@@ -74,7 +74,7 @@
       <div class="card card-pad">
         <div class="section-label">Who's here</div>
         <div style="display:flex; flex-wrap:wrap; gap: var(--space-2)">
-          <span class="chip chip-person">${face(D.currentUser, "avatar-sm")}Avery Chen (you), Energy Analyst</span>
+          <span class="chip chip-person">${face(D.currentUser, "avatar-sm")}${esc(D.currentUser.name)} (you), ${esc(D.currentUser.role)}</span>
           ${D.people.slice(0, 2).map((p) => `<span class="chip chip-person">${face(p, "avatar-sm")}${esc(p.name)}, ${esc(p.role)}</span>`).join("")}
           <span class="chip chip-agent">✦ Analyst agent · acts only with approval</span>
         </div>
@@ -113,7 +113,7 @@
     document.getElementById("ask-form").addEventListener("submit", (e) => {
       e.preventDefault();
       state.question = document.getElementById("q").value.trim() || D.question;
-      if (!state.planned) log("person", "Avery Chen", "Asked a question", `"${state.question}"`);
+      if (!state.planned) log("person", D.currentUser.name, "Asked a question", `"${state.question}"`);
       state.planned = true;
       state.ran = false;
       log("agent", "Analyst agent", "Proposed a plan", "Uses Building energy meters and Local weather. Waiting for approval.");
@@ -239,7 +239,7 @@
             <ul class="request-lines">${lines.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>
           </div>
           <div id="su-status" aria-live="polite">
-            <div class="device-row"><span class="device-icon" aria-hidden="true">📱</span><span><strong>Avery's phone</strong><br><span class="muted" style="font-size:var(--text-sm)">Verified device · passwordless</span></span></div>
+            <div class="device-row"><span class="device-icon" aria-hidden="true">📱</span><span><strong>${esc(D.currentUser.name.split(' ')[0])}'s phone</strong><br><span class="muted" style="font-size:var(--text-sm)">Verified device · passwordless</span></span></div>
           </div>
         </div>
         <div class="modal-foot" id="su-foot"><button class="btn" data-su="cancel">Cancel</button><button class="btn btn-primary" data-su="send">Send approval request</button></div>
@@ -248,7 +248,7 @@
     const close = (approved) => {
       clearInterval(timer);
       modal.hidden = true; modal.innerHTML = "";
-      if (!approved) { log("verify", "Avery Chen", "Cancelled an approval request", heading); toast("Approval cancelled. Nothing ran."); if (returnFocus) returnFocus.focus(); }
+      if (!approved) { log("verify", D.currentUser.name, "Cancelled an approval request", heading); toast("Approval cancelled. Nothing ran."); if (returnFocus) returnFocus.focus(); }
     };
     modal.querySelectorAll('[data-su="cancel"]').forEach((b) => b.addEventListener("click", () => close(false)));
     modal.querySelector('[data-su="send"]').addEventListener("click", () => {
@@ -256,7 +256,7 @@
       const fmt = (n) => `${Math.floor(n / 60)}:${String(n % 60).padStart(2, "0")}`;
       document.getElementById("su-status").innerHTML = `
         <div class="device-row waiting"><span class="spinner" aria-hidden="true"></span>
-          <span><strong>Waiting for approval on Avery's phone</strong><br><span class="muted" style="font-size:var(--text-sm)">Request expires in <span id="su-left">${fmt(left)}</span></span></span></div>`;
+          <span><strong>Waiting for approval on ${esc(D.currentUser.name.split(' ')[0])}'s phone</strong><br><span class="muted" style="font-size:var(--text-sm)">Request expires in <span id="su-left">${fmt(left)}</span></span></span></div>`;
       document.getElementById("su-foot").innerHTML = `<button class="btn" data-su="cancel">Cancel request</button><button class="btn btn-primary" data-su="approve">Simulate approval on device</button>`;
       timer = setInterval(() => {
         left -= 1;
@@ -269,7 +269,7 @@
       modal.querySelector('[data-su="approve"]').addEventListener("click", () => {
         const s = sig();
         close(true);
-        log("verify", "Avery Chen", "Approved with step-up verification", `${heading}. Signed on verified device, signature ${s}.`);
+        log("verify", D.currentUser.name, "Approved with step-up verification", `${heading}. Signed on verified device, signature ${s}.`);
         onApproved();
       });
       modal.querySelector('[data-su="approve"]').focus();
@@ -314,7 +314,7 @@
       <div class="page-head">
         <div>
           <h1>${esc(R.title)}</h1>
-          <p class="muted">Asked by Avery Chen · Run by Analyst agent · Today, ${now()}</p>
+          <p class="muted">Asked by ${esc(D.currentUser.name)} · Run by Analyst agent · Today, ${now()}</p>
         </div>
         <div style="display:flex; gap: var(--space-3); align-items:center">
           <span class="viewing">${face(D.people[0])}Dana is viewing</span>
@@ -442,7 +442,7 @@
   function doShare(scope, to, exp) {
       to.forEach((p) => {
         const rows = scope === "data" && D.plan.uses.every((u) => p.access.includes(u));
-        log("share", "Avery Chen", `Shared with ${p.name}`, `${rows ? "Chart, summary, and query results" : "Chart and summary only"}. Access ends ${exp}.`);
+        log("share", D.currentUser.name, `Shared with ${p.name}`, `${rows ? "Chart, summary, and query results" : "Chart and summary only"}. Access ends ${exp}.`);
       });
       toast(to.length ? `Shared with ${to.map((p) => p.name.split(" ")[0]).join(" and ")}. Logged to chain of custody.` : "No one selected.");
   }
@@ -454,7 +454,9 @@
     const items = state.activity.filter(match).map((e) => `
       <li class="event event-${e.type}${e.fresh ? " new" : ""}">
         ${(e.type === "person" || e.type === "share" || e.type === "verify") && personByName(e.actor)
-          ? `<span class="event-icon event-face" aria-hidden="true"><img src="${personByName(e.actor).photo}" alt=""></span>`
+          ? (personByName(e.actor).photo
+            ? `<span class="event-icon event-face" aria-hidden="true"><img src="${personByName(e.actor).photo}" alt=""></span>`
+            : `<span class="event-icon event-initials" aria-hidden="true">${personByName(e.actor).initials}</span>`)
           : `<span class="event-icon" aria-hidden="true">${icon[e.type]}</span>`}
         <div><div class="event-action">${esc(e.action)}</div><div class="event-detail">${esc(e.actor)} · ${esc(e.detail)}</div></div>
         <div class="event-meta"><div>${esc(e.time)}</div><div class="mono">${e.id}</div><div class="verified">✓ Verified</div></div>
@@ -494,7 +496,7 @@
     const r = e.target.closest("[data-request]");
     if (!r) return;
     const d = ds(r.dataset.request);
-    log("person", "Avery Chen", "Requested access", `${d.name} (${d.sensitivity}). Sent to ${d.owner} for review.`);
+    log("person", D.currentUser.name, "Requested access", `${d.name} (${d.sensitivity}). Sent to ${d.owner} for review.`);
     r.disabled = true;
     r.textContent = "Requested";
     toast(`Access request sent to ${d.owner}.`);

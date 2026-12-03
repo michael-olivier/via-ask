@@ -1,6 +1,6 @@
 // Fictional data for the Ask concept prototype. Nothing here is real.
 window.ASK_DATA = {
-  currentUser: { id: "avery", name: "Avery Chen", role: "Energy Analyst", initials: "AC", photo: "assets/people/avery.jpg" },
+  currentUser: { id: "michael", name: "Michael Olivier", role: "Product Designer", initials: "MO", photo: null },
 
   people: [
     { id: "dana", name: "Dana Ruiz", role: "Facilities Manager", initials: "DR", photo: "assets/people/dana.jpg", access: ["meters", "utility", "weather"] },
@@ -80,6 +80,6 @@ ORDER BY pct_above DESC;`,
 
   activity: [
     { id: "rec-9c41f2", type: "person", actor: "Dana Ruiz", action: "Uploaded a new version", detail: "Building energy meters (v14)", time: "Today, 6:02 AM" },
-    { id: "rec-3be870", type: "system", actor: "Access policy", action: "Granted access", detail: "Avery Chen to Building energy meters (Controlled), approved by Dana Ruiz", time: "Yesterday, 4:15 PM" },
+    { id: "rec-3be870", type: "system", actor: "Access policy", action: "Granted access", detail: "Michael Olivier to Building energy meters (Controlled), approved by Dana Ruiz", time: "Yesterday, 4:15 PM" },
   ],
 };
