@@ -1,6 +1,6 @@
 // Fictional data for the Ask concept prototype. Nothing here is real.
 window.ASK_DATA = {
-  currentUser: { id: "michael", name: "Michael Olivier", role: "Product Designer", initials: "MO", photo: "assets/people/michael.jpg" },
+  currentUser: { id: "michael", name: "Michael Olivier", role: "Principal Product Designer", initials: "MO", photo: "assets/people/michael.jpg" },
 
   people: [
     { id: "dana", name: "Dana Ruiz", role: "Facilities Manager", initials: "DR", photo: "assets/people/dana.jpg", access: ["meters", "utility", "weather"] },
